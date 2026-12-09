@@ -248,7 +248,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Event parameters",
         "alwaysInSummary": true,
         "defaultValue": false,
-        "help": "Add or override event parameters to the request in event_data. If a parameter has the same name, it will be overridden.\n\u003cbr\u003e\u003cbr\u003e\nReserved event parameters: \u003cbr\u003e \n• event_type \u003cbr\u003e \n• channel_grouping \u003cbr\u003e \n• source \u003cbr\u003e \n• tld_source \u003cbr\u003e\n• campaign \u003cbr\u003e \n• campaign_id \u003cbr\u003e\n• campaign_click_id \u003cbr\u003e\n• campaign_term \u003cbr\u003e \n• campaign_content \u003cbr\u003e \n• medium \u003cbr\u003e \n• user_agent \u003cbr\u003e \n• browser_name \u003cbr\u003e \n• browser_language \u003cbr\u003e \n• browser_version \u003cbr\u003e \n• device_type \u003cbr\u003e \n• device_vendor \u003cbr\u003e \n• device_model \u003cbr\u003e \n• os_name \u003cbr\u003e \n• os_version \u003cbr\u003e \n• screen_size \u003cbr\u003e \n• viewport_size \u003cbr\u003e\n• city \u003cbr\u003e\n• country \u003cbr\u003e\n• cross_domain_id",
+        "help": "Add or override event parameters to the request in event_data. If a parameter has the same name, it will be overridden.\n\u003cbr\u003e\u003cbr\u003e\nReserved event parameters: \u003cbr\u003e \n• event_type \u003cbr\u003e \n• channel_grouping \u003cbr\u003e \n• channel_paid \u003cbr\u003e \n• source \u003cbr\u003e \n• tld_source \u003cbr\u003e\n• campaign \u003cbr\u003e \n• campaign_id \u003cbr\u003e\n• campaign_click_id \u003cbr\u003e\n• campaign_click_id_type \u003cbr\u003e\n• campaign_term \u003cbr\u003e \n• campaign_content \u003cbr\u003e \n• medium \u003cbr\u003e \n• user_agent \u003cbr\u003e \n• browser_name \u003cbr\u003e \n• browser_language \u003cbr\u003e \n• browser_version \u003cbr\u003e \n• device_type \u003cbr\u003e \n• device_vendor \u003cbr\u003e \n• device_model \u003cbr\u003e \n• os_name \u003cbr\u003e \n• os_version \u003cbr\u003e \n• screen_size \u003cbr\u003e \n• viewport_size \u003cbr\u003e\n• city \u003cbr\u003e\n• country \u003cbr\u003e\n• cross_domain_id",
         "subParams": [
           {
             "type": "SIMPLE_TABLE",
@@ -283,6 +283,13 @@ ___TEMPLATE_PARAMETERS___
                   {
                     "type": "REGEX",
                     "args": [
+                      "^(?!channel_paid$).*"
+                    ],
+                    "errorMessage": "Can\u0027t add/override channel_paid parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
                       "^(?!source$).*"
                     ],
                     "errorMessage": "Can\u0027t add/override source parameter."
@@ -307,6 +314,13 @@ ___TEMPLATE_PARAMETERS___
                       "^(?!campaign_click_id$).*"
                     ],
                     "errorMessage": "Can\u0027t add/override campaign_click_id parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
+                      "^(?!campaign_click_id_type$).*"
+                    ],
+                    "errorMessage": "Can\u0027t add/override campaign_click_id_type parameter."
                   },
                   {
                     "type": "REGEX",
@@ -469,7 +483,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "",
         "alwaysInSummary": true,
         "defaultValue": false,
-        "help": "Remove event parameters from the request in event_data. If a parameter has the same name, it will be overridden.\n\u003cbr\u003e\u003cbr\u003e\nReserved event parameters: \u003cbr\u003e \n• event_type \u003cbr\u003e \n• channel_grouping \u003cbr\u003e \n• source \u003cbr\u003e \n• tld_source \u003cbr\u003e\n• campaign \u003cbr\u003e \n• campaign_id \u003cbr\u003e\n• campaign_click_id \u003cbr\u003e\n• campaign_term \u003cbr\u003e \n• campaign_content \u003cbr\u003e \n• medium \u003cbr\u003e \n• user_agent \u003cbr\u003e \n• browser_name \u003cbr\u003e \n• browser_language \u003cbr\u003e \n• browser_version \u003cbr\u003e \n• device_type \u003cbr\u003e \n• device_vendor \u003cbr\u003e \n• device_model \u003cbr\u003e \n• os_name \u003cbr\u003e \n• os_version \u003cbr\u003e \n• screen_size \u003cbr\u003e \n• viewport_size \u003cbr\u003e\n• city \u003cbr\u003e\n• country \u003cbr\u003e\n• cross_domain_id",
+        "help": "Remove event parameters from the request in event_data. If a parameter has the same name, it will be overridden.\n\u003cbr\u003e\u003cbr\u003e\nReserved event parameters: \u003cbr\u003e \n• event_type \u003cbr\u003e \n• channel_grouping \u003cbr\u003e \n• channel_paid \u003cbr\u003e \n• source \u003cbr\u003e \n• tld_source \u003cbr\u003e\n• campaign \u003cbr\u003e \n• campaign_id \u003cbr\u003e\n• campaign_click_id \u003cbr\u003e\n• campaign_click_id_type \u003cbr\u003e\n• campaign_term \u003cbr\u003e \n• campaign_content \u003cbr\u003e \n• medium \u003cbr\u003e \n• user_agent \u003cbr\u003e \n• browser_name \u003cbr\u003e \n• browser_language \u003cbr\u003e \n• browser_version \u003cbr\u003e \n• device_type \u003cbr\u003e \n• device_vendor \u003cbr\u003e \n• device_model \u003cbr\u003e \n• os_name \u003cbr\u003e \n• os_version \u003cbr\u003e \n• screen_size \u003cbr\u003e \n• viewport_size \u003cbr\u003e\n• city \u003cbr\u003e\n• country \u003cbr\u003e\n• cross_domain_id",
         "subParams": [
           {
             "type": "SIMPLE_TABLE",
@@ -504,6 +518,13 @@ ___TEMPLATE_PARAMETERS___
                   {
                     "type": "REGEX",
                     "args": [
+                      "^(?!channel_paid$).*"
+                    ],
+                    "errorMessage": "Can\u0027t remove channel_paid parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
                       "^(?!source$).*"
                     ],
                     "errorMessage": "Can\u0027t remove source parameter."
@@ -528,6 +549,13 @@ ___TEMPLATE_PARAMETERS___
                       "^(?!campaign_click_id$).*"
                     ],
                     "errorMessage": "Can\u0027t remove campaign_click_id parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
+                      "^(?!campaign_click_id_type$).*"
+                    ],
+                    "errorMessage": "Can\u0027t remove campaign_click_id_type parameter."
                   },
                   {
                     "type": "REGEX",
@@ -682,7 +710,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "",
         "alwaysInSummary": true,
         "defaultValue": false,
-        "help": "Add event parameters from the dataLayer.push() event that has triggered the tag.\u003cbr\u003e\u003cbr\u003e\n\nReserved dataLayer event parameters: \u003cbr\u003e \nReserved event parameters: \u003cbr\u003e \n• event_type \u003cbr\u003e \n• channel_grouping \u003cbr\u003e \n• source \u003cbr\u003e \n• tld_source \u003cbr\u003e\n• campaign \u003cbr\u003e \n• campaign_id \u003cbr\u003e\n• campaign_click_id \u003cbr\u003e\n• campaign_term \u003cbr\u003e \n• campaign_content \u003cbr\u003e \n• medium \u003cbr\u003e \n• user_agent \u003cbr\u003e \n• browser_name \u003cbr\u003e \n• browser_language \u003cbr\u003e \n• browser_version \u003cbr\u003e \n• device_type \u003cbr\u003e \n• device_vendor \u003cbr\u003e \n• device_model \u003cbr\u003e \n• os_name \u003cbr\u003e \n• os_version \u003cbr\u003e \n• screen_size \u003cbr\u003e \n• viewport_size \u003cbr\u003e\n• city \u003cbr\u003e\n• country \u003cbr\u003e\n• cross_domain_id \u003cbr\u003e\u003cbr\u003e\n\nIf present the ecommerce object in the dataLayer will not be added in event data but it will be added in the ecommerce field."
+        "help": "Add event parameters from the dataLayer.push() event that has triggered the tag.\u003cbr\u003e\u003cbr\u003e\n\nReserved dataLayer event parameters: \u003cbr\u003e \n• event_type \u003cbr\u003e \n• channel_grouping \u003cbr\u003e \n• channel_paid \u003cbr\u003e \n• source \u003cbr\u003e \n• tld_source \u003cbr\u003e\n• campaign \u003cbr\u003e \n• campaign_id \u003cbr\u003e\n• campaign_click_id \u003cbr\u003e\n• campaign_click_id_type \u003cbr\u003e\n• campaign_term \u003cbr\u003e \n• campaign_content \u003cbr\u003e \n• medium \u003cbr\u003e \n• user_agent \u003cbr\u003e \n• browser_name \u003cbr\u003e \n• browser_language \u003cbr\u003e \n• browser_version \u003cbr\u003e \n• device_type \u003cbr\u003e \n• device_vendor \u003cbr\u003e \n• device_model \u003cbr\u003e \n• os_name \u003cbr\u003e \n• os_version \u003cbr\u003e \n• screen_size \u003cbr\u003e \n• viewport_size \u003cbr\u003e\n• city \u003cbr\u003e\n• country \u003cbr\u003e\n• cross_domain_id \u003cbr\u003e\u003cbr\u003e\n\nIf present the ecommerce object in the dataLayer will not be added in event data but it will be added in the ecommerce field."
       }
     ]
   },
@@ -752,7 +780,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "LABEL",
         "name": "info",
-        "displayName": "\u003cb\u003eNameless Analytics Client-Side tracker tag | Beta version 1.0\u003c/b\u003e\u003cbr\u003e\nBeta version: 1.0. \n\u003cbr\u003e\nRead more about the \u003ca href\u003d\"https://github.com/nameless-analytics/nameless-analytics\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eNameless Analytics project\u003c/a\u003e or the \u003ca href\u003d\"https://github.com/nameless-analytics/nameless-analytics-client-tag\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eClient-side Tracker Tag\u003c/a\u003e. \n\u003cbr\u003e\nOfficial website \u003ca href\u003d\"https://namelessanalytics.com/?utm_source\u003dtagmanager.google.com\u0026utm_medium\u003dreferral\u0026utm_campaign\u003dcs_analytics_tag\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eNameless Analytics\u003c/a\u003e\n\u003cbr\u003e\nCreated by \u003ca href\u003d\"https://tommasomoretti.com/?utm_source\u003dtagmanager.google.com\u0026utm_medium\u003dreferral\u0026utm_campaign\u003dcs_analytics_tag\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eTommaso Moretti\u003c/a\u003e\n\u003cbr\u003e\u003cbr\u003e"
+        "displayName": "\u003cb\u003eNameless Analytics Client-Side tracker tag | Beta version 1.0\u003c/b\u003e\u003cbr\u003e\nBeta version: 1.0. \n\u003cbr\u003e\nRead more about the \u003ca href\u003d\"https://github.com/nameless-analytics/nameless-analytics\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eNameless Analytics project\u003c/a\u003e or the \u003ca href\u003d\"https://github.com/nameless-analytics/client-side-tracker-tag\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eClient-side Tracker Tag\u003c/a\u003e. \n\u003cbr\u003e\nOfficial website \u003ca href\u003d\"https://namelessanalytics.com/?utm_source\u003dtagmanager.google.com\u0026utm_medium\u003dreferral\u0026utm_campaign\u003dcs_analytics_tag\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eNameless Analytics\u003c/a\u003e\n\u003cbr\u003e\nCreated by \u003ca href\u003d\"https://tommasomoretti.com/?utm_source\u003dtagmanager.google.com\u0026utm_medium\u003dreferral\u0026utm_campaign\u003dcs_analytics_tag\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eTommaso Moretti\u003c/a\u003e\n\u003cbr\u003e\u003cbr\u003e"
       }
     ],
     "groupStyle": "ZIPPY_OPEN"
@@ -765,11 +793,6 @@ ___SANDBOXED_JS_FOR_WEB_TEMPLATE___
 // --------------------------------------------------------------------------------------------------------------
 // NAMELESS ANALYTICS | CLIENT SIDE | TRACKER TAG
 // This tag template is used to send requests to the Nameless Analytics Server-Side Client Tag.
-// --------------------------------------------------------------------------------------------------------------
-
-
-// --------------------------------------------------------------------------------------------------------------
-// LIBRARIES
 // --------------------------------------------------------------------------------------------------------------
 
 const log = require('logToConsole');
@@ -795,14 +818,13 @@ const getCookieValues = require('getCookieValues');
 const makeInteger = require('makeInteger');
 const fromBase64 = require('fromBase64');
 const getType = require('getType');
+const encodeUri = require('encodeUri');
 
 
 // --------------------------------------------------------------------------------------------------------------
 // CONSTANTS
 // --------------------------------------------------------------------------------------------------------------
 
-// The main library's version: its file name (lib/nameless-analytics_vX.X.X.min.js), served for now from
-// the main branch.
 const library_version_number = '1.0.0';
 const id_length = 15;
 const id_chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -901,7 +923,6 @@ const utm_source = (config.set_custom_utm_parameters_names) ? getQueryParameters
 const utm_medium = (config.set_custom_utm_parameters_names && config.custom_medium_name) ? getQueryParameters(config.custom_medium_name) : getQueryParameters('utm_medium');
 const utm_campaign = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_campaign_name) : getQueryParameters('utm_campaign');
 const utm_id = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_campaign_id) : getQueryParameters('utm_id');
-const utm_click_id = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_campaign_click_id) : getQueryParameters('utm_click_id');
 const utm_term = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_term_name) : getQueryParameters('utm_term');
 const utm_content = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_content_name) : getQueryParameters('utm_content');
 
@@ -930,8 +951,7 @@ var source = (temp_source) ? temp_source : ((referrer_hostname === hostname) ? n
 var medium = (temp_medium) ? temp_medium : (utm_medium || null);
 var campaign = (temp_campaign) ? temp_campaign : (utm_campaign || null);
 var campaign_id = (temp_campaign_id) ? temp_campaign_id : (utm_id || null);
-// The click ID and the parameter it came in: the channel grouping reads which it is (an ad's gclid, an fbclid…)
-const click_ids = [['utm_click_id', utm_click_id], ['gclid', gclid], ['dclid', dclid], ['wbraid', wbraid], ['gbraid', gbraid], ['msclkid', msclkid], ['fbclid', fbclid], ['ttclid', ttclid], ['twclid', twclid], ['epik', epik], ['li_fat_id', li_fat_id], ['scclid', scclid]];
+const click_ids = [['gclid', gclid], ['dclid', dclid], ['wbraid', wbraid], ['gbraid', gbraid], ['msclkid', msclkid], ['fbclid', fbclid], ['ttclid', ttclid], ['twclid', twclid], ['epik', epik], ['li_fat_id', li_fat_id], ['scclid', scclid]];
 const found_click_id = click_ids.filter(item => item[1])[0];
 var campaign_click_id = (temp_campaign_click_id) ? temp_campaign_click_id : (found_click_id ? found_click_id[1] : null);
 var campaign_click_id_type = (temp_campaign_click_id) ? (temp_campaign_click_id_type || null) : (found_click_id ? found_click_id[0] : null);
@@ -942,25 +962,21 @@ var campaign_content = (temp_campaign_content) ? temp_campaign_content : (utm_co
 // Default script paths
 const default_na_url = 'https://cdn.jsdelivr.net/gh/nameless-analytics/client-side-tracker-tag@main/lib/nameless-analytics_v'+ library_version_number + '.min.js'; // Minified
 //const default_na_url = 'https://cdn.jsdelivr.net/gh/nameless-analytics/client-side-tracker-tag@main/lib/nameless-analytics_v'+ library_version_number + '.js'; // Non-minified
-
 const default_ua_parser_url = 'https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.40/dist/ua-parser.pack.min.js';
 
-
 // Custom script paths
-const custom_na_url = 'https://' + config.custom_libraries_domain + config.custom_libraries_path + '/nameless-analytics_v'+ library_version_number + '.min.js'; // Minified
-// const custom_na_url = 'https://' + config.custom_libraries_domain + config.custom_libraries_path + '/nameless-analytics_v'+ library_version_number + '.js'; // Non-minified
-
-const custom_ua_parser_url = 'https://' + config.custom_libraries_domain + config.custom_libraries_path + '/ua-parser.pack.min.js'; //download the library from here: https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.40/dist/ua-parser.pack.min.js
-
+const custom_libraries_path = encodeUri(config.custom_libraries_path || '');
+const custom_na_url = 'https://' + config.custom_libraries_domain + custom_libraries_path + '/nameless-analytics_v'+ library_version_number + '.min.js'; // Minified
+// const custom_na_url = 'https://' + config.custom_libraries_domain + custom_libraries_path + '/nameless-analytics_v'+ library_version_number + '.js'; // Non-minified
+const custom_ua_parser_url = 'https://' + config.custom_libraries_domain + custom_libraries_path + '/ua-parser.pack.min.js'; //download the library from here: https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.40/dist/ua-parser.pack.min.js
 
 // Script paths
 const na_url = (config.load_libraries_from_custom_location) ? custom_na_url : default_na_url;
 const ua_parser_url = (config.load_libraries_from_custom_location) ? custom_ua_parser_url : default_ua_parser_url;
 
-
 // Server side path
 const endpoint_domain_name = config.endpoint_domain_name;
-const endpoint_path = config.endpoint_path;
+const endpoint_path = encodeUri(config.endpoint_path || '');
 const full_endpoint = 'https://' + endpoint_domain_name + endpoint_path;
 
 
@@ -1071,6 +1087,17 @@ if (queryPermission('inject_script', ua_parser_url)) {
           () => { // Main library loaded  
             if (enable_logs && event_name === 'page_view' && pv_count === 1) { log(event_name, '>', '  🟢 Main library loaded from:', na_url); }
 
+            // Check that the loaded files expose the expected functions (e.g. a wrong file served from a custom location)
+            const missing_functions = ['UAParser', 'send_queued_requests', 'get_last_consent_values'].filter(function_name => getType(copyFromWindow(function_name)) !== 'function');
+            if (missing_functions.length > 0) {
+              if (enable_logs) { log(event_name, '>', '  🔴 Invalid library content. Missing functions:', missing_functions.join(', ')); }
+
+              if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
+              if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
+              data.gtmOnFailure();
+              return;
+            }
+
             send_request(full_endpoint);
           },
           () => { // Main library not loaded
@@ -1078,7 +1105,7 @@ if (queryPermission('inject_script', ua_parser_url)) {
 
             if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
             if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
-            data.gtmOnSuccess();
+            data.gtmOnFailure();
           }, na_url // cached Main library
         );
       } else {
@@ -1086,7 +1113,7 @@ if (queryPermission('inject_script', ua_parser_url)) {
 
         if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
         if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
-        data.gtmOnSuccess();
+        data.gtmOnFailure();
       }
 
     },
@@ -1095,7 +1122,7 @@ if (queryPermission('inject_script', ua_parser_url)) {
 
       if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
       if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
-      data.gtmOnSuccess();
+      data.gtmOnFailure();
     }, ua_parser_url // cached UA parser library
   );
 } else {
@@ -1103,7 +1130,7 @@ if (queryPermission('inject_script', ua_parser_url)) {
 
   if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
   if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
-  data.gtmOnSuccess();
+  data.gtmOnFailure();
 }
 
 
@@ -1206,6 +1233,11 @@ function send_request(full_endpoint) {
           // Send pending requests when consent is granted          
           if (queryPermission('access_globals', 'execute', 'send_queued_requests')) {
             callInWindow('send_queued_requests', full_endpoint, payload, data, enable_logs, retrieve_page_status_code);
+          } else {
+            if (enable_logs) { log(event_name, '>', '  🔴 Permission denied: unable to call send_queued_requests'); }
+            if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
+            if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
+            data.gtmOnFailure();
           }
         });
 
@@ -1247,8 +1279,19 @@ function send_request(full_endpoint) {
         // Send requests
         if (queryPermission('access_globals', 'execute', 'send_queued_requests')) {
           callInWindow('send_queued_requests', full_endpoint, payload, data, enable_logs, retrieve_page_status_code);
+        } else {
+          if (enable_logs) { log(event_name, '>', '  🔴 Permission denied: unable to call send_queued_requests'); }
+          if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
+          if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
+          data.gtmOnFailure();
         }
       }
+    } else {
+      if (enable_logs) { log(event_name, '>', '  🔴 Unexpected consent type:', consent_type); }
+
+      if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
+      if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
+      data.gtmOnFailure();
     }
 
     // Do not respect consent mode
@@ -1262,6 +1305,11 @@ function send_request(full_endpoint) {
     // Send requests
     if (queryPermission('access_globals', 'execute', 'send_queued_requests')) {
       callInWindow('send_queued_requests', full_endpoint, payload, data, enable_logs, retrieve_page_status_code);
+    } else {
+      if (enable_logs) { log(event_name, '>', '  🔴 Permission denied: unable to call send_queued_requests'); }
+      if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
+      if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
+      data.gtmOnFailure();
     }
   }
 }
@@ -1841,7 +1889,7 @@ ___WEB_PERMISSIONS___
                   },
                   {
                     "type": 8,
-                    "boolean": false
+                    "boolean": true
                   },
                   {
                     "type": 8,
@@ -1958,7 +2006,7 @@ ___WEB_PERMISSIONS___
                   },
                   {
                     "type": 8,
-                    "boolean": false
+                    "boolean": true
                   },
                   {
                     "type": 8,
@@ -1967,6 +2015,45 @@ ___WEB_PERMISSIONS___
                   {
                     "type": 8,
                     "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "UAParser"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
                   }
                 ]
               },
@@ -2479,3 +2566,5 @@ setup: ''
 ___NOTES___
 
 Created on 23/12/2025, 18:08:02
+
+
