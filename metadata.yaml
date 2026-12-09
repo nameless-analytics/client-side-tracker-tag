@@ -2,5 +2,5 @@ homepage: 'https://namelessanalytics.com/'
 documentation: 'https://github.com/nameless-analytics/client-side-tracker-tag/'
 versions:
 # Latest version
-  - sha: '5914ed0547e57cfe5d22990acc4ae793ad86b984'
+  - sha: 'fb8367b511e4c03d797e53e38a6d0deb583d75bc'
     changeNotes: 'Initial release.'
