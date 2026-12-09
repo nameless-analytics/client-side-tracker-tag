@@ -1230,16 +1230,20 @@ function send_request(full_endpoint) {
             return;
           }
 
-          // Send pending requests when consent is granted          
+          // Send pending requests when consent is granted (GTM callbacks already called when the tag ran: call_gtm_callbacks = false)
           if (queryPermission('access_globals', 'execute', 'send_queued_requests')) {
-            callInWindow('send_queued_requests', full_endpoint, payload, data, enable_logs, retrieve_page_status_code);
+            callInWindow('send_queued_requests', full_endpoint, payload, data, enable_logs, retrieve_page_status_code, false);
           } else {
             if (enable_logs) { log(event_name, '>', '  🔴 Permission denied: unable to call send_queued_requests'); }
             if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
             if (enable_logs) { log(event_name, '>', '  🔴 Request aborted'); }
-            data.gtmOnFailure();
           }
         });
+
+        // The tag has done its job: the request is on hold until analytics_storage is granted
+        if (enable_logs) { log(event_name, '>', 'REQUEST STATUS'); }
+        if (enable_logs) { log(event_name, '>', '  🟡 Request on hold until analytics_storage is granted'); }
+        data.gtmOnSuccess();
 
         // Consent granted  
       } else if (isConsentGranted("analytics_storage")) {
