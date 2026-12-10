@@ -919,12 +919,15 @@ let cross_domain_id = null;
 
 
 // Acquisition
-const utm_source = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_source_name) : getQueryParameters('utm_source');
-const utm_medium = (config.set_custom_utm_parameters_names && config.custom_medium_name) ? getQueryParameters(config.custom_medium_name) : getQueryParameters('utm_medium');
-const utm_campaign = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_campaign_name) : getQueryParameters('utm_campaign');
-const utm_id = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_campaign_id) : getQueryParameters('utm_id');
-const utm_term = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_term_name) : getQueryParameters('utm_term');
-const utm_content = (config.set_custom_utm_parameters_names) ? getQueryParameters(config.custom_content_name) : getQueryParameters('utm_content');
+// Custom names, when set: each one left empty reads its standard utm_* parameter
+const custom_utm = config.set_custom_utm_parameters_names;
+const read_utm = (custom_name, standard_name) => getQueryParameters((custom_utm && custom_name) ? custom_name : standard_name);
+const utm_source = read_utm(config.custom_source_name, 'utm_source');
+const utm_medium = read_utm(config.custom_medium_name, 'utm_medium');
+const utm_campaign = read_utm(config.custom_campaign_name, 'utm_campaign');
+const utm_id = read_utm(config.custom_campaign_id, 'utm_id');
+const utm_term = read_utm(config.custom_term_name, 'utm_term');
+const utm_content = read_utm(config.custom_content_name, 'utm_content');
 
 const gclid = getQueryParameters('gclid'); // Google Ads
 const wbraid = getQueryParameters('wbraid'); // Google Ads
