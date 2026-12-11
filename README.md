@@ -2,10 +2,11 @@
 
 The Nameless Analytics Client-side Tracker Tag builds website events and sends them to the [Nameless Analytics Server-side Client Tag](https://github.com/nameless-analytics/server-side-client-tag/), combining event-specific fields with the shared settings provided by the Configuration Variable.
 
-For an overview of how Nameless Analytics works [start from here](https://github.com/nameless-analytics/nameless-analytics/#overview).
+For an overview of how Nameless Analytics works, see the [main README](https://github.com/nameless-analytics/nameless-analytics/#overview).
 
 
-### 🚧 Nameless Analytics and the documentation are currently in beta and subject to change
+> [!NOTE]
+> Nameless Analytics and its documentation are in beta and may change.
 
 
 ## Table of Contents
@@ -69,16 +70,16 @@ Custom event parameters are added to `event_data` when this tag fires. Accepted 
 
 The browser builds custom parameters in this order:
 
-1. parameters copied from the triggering `dataLayer` event;
-2. shared parameters from the Configuration Variable;
-3. parameters added or overridden in this tag;
-4. parameters removed in this tag.
+1. Parameters copied from the triggering `dataLayer` event.
+2. Shared parameters from the Configuration Variable.
+3. Parameters added or overridden in this tag.
+4. Parameters removed in this tag.
 
 After the request reaches the server, the Server-side Client Tag can add, override or remove custom parameters again. See [Parameter hierarchy](https://github.com/nameless-analytics/nameless-analytics/#parameter-hierarchy).
 
 <details><summary>Reserved event parameters</summary>
 
-These event parameters are reserved and can't be modified:
+These event parameters are reserved and cannot be modified:
 - event_type
 - channel_grouping
 - channel_paid
@@ -101,9 +102,9 @@ These event parameters are reserved and can't be modified:
 - os_version
 - screen_size
 - viewport_size
-- tld_source
-- city
 - country
+- city
+- tld_source
 - cross_domain_id
 
 </details>
@@ -139,7 +140,7 @@ Disable browser-console logs only for this tag execution. This overrides [Enable
 
 
 ## Verifying the setup
-Enable logs in the [Nameless Analytics Client-side Tracker Configuration Variable](https://github.com/nameless-analytics/client-side-tracker-configuration-variable/#enable-logs-in-javascript-console), open GTM Preview and reload the page. `page_view` must be the first Nameless Analytics event on every physical page load.
+Enable logs in the [Nameless Analytics Client-side Tracker Configuration Variable](https://github.com/nameless-analytics/client-side-tracker-configuration-variable/#enable-logs-in-javascript-console), open GTM Preview and reload the page.
 
 | Check | Expected result |
 |:---|:---|
